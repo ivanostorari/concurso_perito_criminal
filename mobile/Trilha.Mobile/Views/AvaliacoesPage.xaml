@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<v:PaginaBase xmlns:v="clr-namespace:Trilha.Mobile.Views"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Trilha.Mobile.ViewModels"
+             x:Class="Trilha.Mobile.Views.AvaliacoesPage"
+             x:DataType="vm:AvaliacoesViewModel"
+             Title="Avaliações">
+    <Grid RowDefinitions="Auto,*">
+        <VerticalStackLayout Padding="20,16,20,8" Spacing="6">
+            <Label Text="Quizzes e simulados" Style="{StaticResource Titulo}" />
+            <Label Text="{Binding CursoTitulo}" Style="{StaticResource Suave}" />
+            <Label Text="{Binding Erro}" Style="{StaticResource Erro}" IsVisible="{Binding TemErro}" />
+            <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" />
+        </VerticalStackLayout>
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Itens}" SelectionMode="Single" SelectionChanged="AoSelecionar">
+            <CollectionView.EmptyView>
+                <Label Padding="24" Text="Este curso ainda não tem avaliações." Style="{StaticResource Suave}" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:AvaliacaoItem">
+                    <Border Style="{StaticResource Cartao}" Margin="16,6">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{Binding Titulo}" Style="{StaticResource Subtitulo}" />
+                            <Label Text="{Binding Detalhe}" Style="{StaticResource Suave}" />
+                            <Label Text="{Binding Situacao}" FontAttributes="Bold" FontSize="13"
+                                   TextColor="{Binding Aprovado, Converter={StaticResource SituacaoCor}}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</v:PaginaBase>

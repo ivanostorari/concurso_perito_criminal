@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<v:PaginaBase xmlns:v="clr-namespace:Trilha.Mobile.Views"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Trilha.Mobile.ViewModels"
+             x:Class="Trilha.Mobile.Views.AulaPage"
+             x:DataType="vm:AulaViewModel"
+             Title="Aula">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16,20,32" Spacing="16">
+            <Label Text="{Binding Aula.Titulo}" Style="{StaticResource Titulo}" />
+
+            <!-- Conteúdo da aula -->
+            <Border Style="{StaticResource Cartao}" IsVisible="{Binding EhVideo}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{Binding Aula.DuracaoMinutos, StringFormat='VIDEOAULA · {0} MIN'}" Style="{StaticResource Rotulo}" />
+                    <Button Text="▶  Assistir vídeo" Command="{Binding AbrirVideoCommand}" />
+                    <Label Text="Dica: inicie o Pomodoro antes de dar play. O vídeo abre no navegador e o cronômetro continua contando."
+                           Style="{StaticResource Suave}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Cartao}" IsVisible="{Binding EhTexto}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{Binding Aula.DuracaoMinutos, StringFormat='AULA EM TEXTO · {0} MIN'}" Style="{StaticResource Rotulo}" />
+                    <Label Text="{Binding Aula.Conteudo}" LineHeight="1.3" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Pomodoro -->
+            <Border Style="{StaticResource CartaoDestaque}">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Pomodoro desta aula" Style="{StaticResource Rotulo}" VerticalOptions="Center" />
+                        <Border Grid.Column="1" Padding="10,4" StrokeShape="RoundRectangle 12" StrokeThickness="0"
+                                BackgroundColor="{StaticResource Marca}">
+                            <Label Text="{Binding FaseTexto}" FontSize="11" FontAttributes="Bold" CharacterSpacing="1"
+                                   TextColor="{StaticResource TextoSobreMarca}" />
+                        </Border>
+                    </Grid>
+
+                    <Label Text="{Binding TempoTexto}" Style="{StaticResource Cronometro}" />
+                    <ProgressBar Progress="{Binding ProgressoFase}" ProgressColor="{StaticResource Floresta}" />
+                    <Label Text="{Binding CiclosTexto}" Style="{StaticResource Suave}" HorizontalTextAlignment="Center" />
+
+                    <Button Text="{Binding Estado.FocoMinutos, StringFormat='Iniciar foco de {0} min'}"
+                            IsVisible="{Binding Pronto}" Command="{Binding IniciarFocoCommand}" />
+                    <Button Text="Encerrar ciclo" Style="{StaticResource BotaoSecundario}"
+                            IsVisible="{Binding EmFoco}" Command="{Binding EncerrarCicloCommand}" />
+                    <Button Text="Pular pausa" Style="{StaticResource BotaoSecundario}"
+                            IsVisible="{Binding EmPausa}" Command="{Binding PularPausaCommand}" />
+                    <Label Text="{Binding Dica}" Style="{StaticResource Suave}" HorizontalTextAlignment="Center"
+                           IsVisible="{Binding Dica, Converter={StaticResource TemValor}}" />
+
+                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light={StaticResource LinhaClara}, Dark={StaticResource LinhaEscura}}" />
+
+                    <Label Text="{Binding MinutosTexto}" FontAttributes="Bold" />
+                    <ProgressBar Progress="{Binding ProgressoMinimo}" />
+                    <Label Style="{StaticResource Suave}"
+                           Text="A aula só pode ser concluída depois de 20 min de foco. Interromper um ciclo vale só os minutos feitos; pausas não contam." />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Conclusão -->
+            <Button Text="Marcar aula como concluída" Style="{StaticResource BotaoMarca}"
+                    IsVisible="{Binding PodeConcluir}" Command="{Binding ConcluirCommand}" />
+            <Button Text="{Binding TextoBloqueio}" IsEnabled="False" Style="{StaticResource BotaoSecundario}"
+                    IsVisible="{Binding MostrarBloqueio}" />
+            <Label Text="✓ Aula concluída" FontAttributes="Bold" FontSize="16" HorizontalTextAlignment="Center"
+                   TextColor="{StaticResource Sucesso}" IsVisible="{Binding Concluida}" />
+
+            <Label Text="{Binding Erro}" Style="{StaticResource Erro}" IsVisible="{Binding TemErro}" />
+            <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</v:PaginaBase>

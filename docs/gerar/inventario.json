@@ -1,0 +1,1186 @@
+{
+ "rotas": [
+  {
+   "metodo": "POST",
+   "caminho": "/api/v1/auth/registrar",
+   "grupo": "Autenticação",
+   "acesso": "Público",
+   "funcao": "registrar"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/v1/auth/login",
+   "grupo": "Autenticação",
+   "acesso": "Público",
+   "funcao": "login"
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/v1/auth/me",
+   "grupo": "Autenticação",
+   "acesso": "Login",
+   "funcao": "me"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/v1/auth/esqueci-senha",
+   "grupo": "Autenticação",
+   "acesso": "Público",
+   "funcao": "esqueci_senha"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/v1/auth/redefinir-senha",
+   "grupo": "Autenticação",
+   "acesso": "Público",
+   "funcao": "redefinir_senha"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/v1/auth/alterar-senha",
+   "grupo": "Autenticação",
+   "acesso": "Login",
+   "funcao": "alterar_senha"
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/v1/auth/privacidade",
+   "grupo": "Autenticação",
+   "acesso": "Público",
+   "funcao": "aviso_de_privacidade"
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/v1/auth/meus-dados",
+   "grupo": "Autenticação",
+   "acesso": "Login",
+   "funcao": "meus_dados"
+  },
+  {
+   "metodo": "DELETE",
+   "caminho": "/api/v1/auth/minha-conta",
+   "grupo": "Autenticação",
+   "acesso": "Login",
+   "funcao": "excluir_minha_conta"
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/v1/cursos",
+   "grupo": "Cursos e aulas",
+   "acesso": "Público",
+   "funcao": "catalogo"
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/v1/cursos/{curso_id}",
+   "grupo": "Cursos e aulas",
+   "acesso": "Público",
+   "funcao": "detalhar"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/v1/cursos",
+   "grupo": "Cursos e aulas",
+   "acesso": "Professor/Admin",
+   "funcao": "criar"
+  },
+  {
+   "metodo": "PUT",
+   "caminho": "/api/v1/cursos/{curso_id}",
+   "grupo": "Cursos e aulas",
+   "acesso": "Professor/Admin",
+   "funcao": "atualizar"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/v1/cursos/{curso_id}/publicar",
+   "grupo": "Cursos e aulas",
+   "acesso": "Professor/Admin",
+   "funcao": "publicar"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/v1/cursos/{curso_id}/arquivar",
+   "grupo": "Cursos e aulas",
+   "acesso": "Professor/Admin",
+   "funcao": "arquivar"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/v1/cursos/{curso_id}/modulos",
+   "grupo": "Cursos e aulas",
+   "acesso": "Professor/Admin",
+   "funcao": "criar_modulo"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/v1/modulos/{modulo_id}/aulas",
+   "grupo": "Cursos e aulas",
+   "acesso": "Professor/Admin",
+   "funcao": "criar_aula"
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/v1/aulas/{aula_id}",
+   "grupo": "Cursos e aulas",
+   "acesso": "Login",
+   "funcao": "assistir"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/v1/aulas/{aula_id}/concluir",
+   "grupo": "Cursos e aulas",
+   "acesso": "Login",
+   "funcao": "concluir"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/v1/cursos/{curso_id}/matricula",
+   "grupo": "Cursos e aulas",
+   "acesso": "Login",
+   "funcao": "matricular"
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/v1/me/matriculas",
+   "grupo": "Cursos e aulas",
+   "acesso": "Login",
+   "funcao": "minhas_matriculas"
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/v1/aulas/{aula_id}/estudo",
+   "grupo": "Pomodoro e tempo de estudo",
+   "acesso": "Login",
+   "funcao": "consultar"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/v1/aulas/{aula_id}/pomodoro",
+   "grupo": "Pomodoro e tempo de estudo",
+   "acesso": "Login",
+   "funcao": "iniciar"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/v1/pomodoro/{sessao_id}/finalizar",
+   "grupo": "Pomodoro e tempo de estudo",
+   "acesso": "Login",
+   "funcao": "finalizar"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/v1/cursos/{curso_id}/materiais",
+   "grupo": "Materiais (PDF)",
+   "acesso": "Professor/Admin",
+   "funcao": "enviar_material"
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/v1/cursos/{curso_id}/materiais",
+   "grupo": "Materiais (PDF)",
+   "acesso": "Login",
+   "funcao": "listar"
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/v1/materiais/{material_id}/download",
+   "grupo": "Materiais (PDF)",
+   "acesso": "Login",
+   "funcao": "baixar"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/v1/cursos/{curso_id}/questionarios",
+   "grupo": "Quizzes e simulados",
+   "acesso": "Professor/Admin",
+   "funcao": "criar"
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/v1/cursos/{curso_id}/questionarios",
+   "grupo": "Quizzes e simulados",
+   "acesso": "Login",
+   "funcao": "listar"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/v1/questionarios/{questionario_id}/tentativas",
+   "grupo": "Quizzes e simulados",
+   "acesso": "Login",
+   "funcao": "iniciar"
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/v1/questionarios/{questionario_id}/tentativas",
+   "grupo": "Quizzes e simulados",
+   "acesso": "Login",
+   "funcao": "minhas"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/v1/tentativas/{tentativa_id}/enviar",
+   "grupo": "Quizzes e simulados",
+   "acesso": "Login",
+   "funcao": "enviar"
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/v1/cursos/{curso_id}/topicos",
+   "grupo": "Fórum",
+   "acesso": "Login",
+   "funcao": "listar"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/v1/cursos/{curso_id}/topicos",
+   "grupo": "Fórum",
+   "acesso": "Login",
+   "funcao": "criar"
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/v1/topicos/{topico_id}",
+   "grupo": "Fórum",
+   "acesso": "Login",
+   "funcao": "detalhar"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/v1/topicos/{topico_id}/respostas",
+   "grupo": "Fórum",
+   "acesso": "Login",
+   "funcao": "responder"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/v1/respostas/{resposta_id}/solucao",
+   "grupo": "Fórum",
+   "acesso": "Login",
+   "funcao": "marcar_solucao"
+  },
+  {
+   "metodo": "POST",
+   "caminho": "/api/v1/cursos/{curso_id}/certificado",
+   "grupo": "Certificados",
+   "acesso": "Login",
+   "funcao": "emitir"
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/v1/certificados/{codigo}",
+   "grupo": "Certificados",
+   "acesso": "Público",
+   "funcao": "verificar"
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/v1/professor/cursos",
+   "grupo": "Painel do professor",
+   "acesso": "Professor/Admin",
+   "funcao": "meus_cursos"
+  },
+  {
+   "metodo": "GET",
+   "caminho": "/api/v1/professor/cursos/{curso_id}/painel",
+   "grupo": "Painel do professor",
+   "acesso": "Professor/Admin",
+   "funcao": "painel_curso"
+  }
+ ],
+ "tabelas": [
+  {
+   "nome": "usuarios",
+   "colunas": [
+    "id",
+    "nome",
+    "email",
+    "senha_hash",
+    "papel",
+    "criado_em",
+    "versao_token",
+    "aviso_privacidade_versao"
+   ]
+  },
+  {
+   "nome": "cursos",
+   "colunas": [
+    "id",
+    "titulo",
+    "descricao",
+    "categoria",
+    "carga_horaria",
+    "status",
+    "professor_id",
+    "criado_em"
+   ]
+  },
+  {
+   "nome": "tokens_redefinicao",
+   "colunas": [
+    "id",
+    "usuario_id",
+    "token_hash",
+    "criado_em",
+    "expira_em",
+    "usado_em"
+   ]
+  },
+  {
+   "nome": "matriculas",
+   "colunas": [
+    "id",
+    "aluno_id",
+    "curso_id",
+    "matriculado_em",
+    "concluido_em"
+   ]
+  },
+  {
+   "nome": "modulos",
+   "colunas": [
+    "id",
+    "curso_id",
+    "titulo",
+    "ordem"
+   ]
+  },
+  {
+   "nome": "questionarios",
+   "colunas": [
+    "id",
+    "curso_id",
+    "titulo",
+    "tipo",
+    "nota_minima",
+    "max_tentativas",
+    "tempo_limite_minutos",
+    "obrigatorio_para_certificado"
+   ]
+  },
+  {
+   "nome": "aulas",
+   "colunas": [
+    "id",
+    "modulo_id",
+    "titulo",
+    "tipo",
+    "video_url",
+    "conteudo",
+    "duracao_minutos",
+    "ordem"
+   ]
+  },
+  {
+   "nome": "certificados",
+   "colunas": [
+    "id",
+    "matricula_id",
+    "codigo",
+    "emitido_em",
+    "nome_aluno",
+    "titulo_curso",
+    "carga_horaria",
+    "nota_final"
+   ]
+  },
+  {
+   "nome": "questoes",
+   "colunas": [
+    "id",
+    "questionario_id",
+    "enunciado",
+    "alternativas",
+    "indice_correto",
+    "explicacao",
+    "ordem"
+   ]
+  },
+  {
+   "nome": "tentativas",
+   "colunas": [
+    "id",
+    "questionario_id",
+    "aluno_id",
+    "iniciada_em",
+    "finalizada_em",
+    "status",
+    "respostas",
+    "acertos",
+    "nota"
+   ]
+  },
+  {
+   "nome": "materiais",
+   "colunas": [
+    "id",
+    "curso_id",
+    "aula_id",
+    "titulo",
+    "nome_original",
+    "caminho_arquivo",
+    "tamanho_bytes",
+    "enviado_em"
+   ]
+  },
+  {
+   "nome": "progresso_aulas",
+   "colunas": [
+    "id",
+    "matricula_id",
+    "aula_id",
+    "concluida_em"
+   ]
+  },
+  {
+   "nome": "sessoes_estudo",
+   "colunas": [
+    "id",
+    "matricula_id",
+    "aula_id",
+    "iniciada_em",
+    "finalizada_em",
+    "duracao_planejada_minutos",
+    "minutos_creditados"
+   ]
+  },
+  {
+   "nome": "topicos",
+   "colunas": [
+    "id",
+    "curso_id",
+    "aula_id",
+    "autor_id",
+    "titulo",
+    "conteudo",
+    "resolvido",
+    "criado_em"
+   ]
+  },
+  {
+   "nome": "respostas",
+   "colunas": [
+    "id",
+    "topico_id",
+    "autor_id",
+    "conteudo",
+    "eh_solucao",
+    "criado_em"
+   ]
+  }
+ ],
+ "arquivos": [
+  {
+   "camada": "Python",
+   "arquivo": "python/app/config.py",
+   "linhas": 108,
+   "resumo": "Configurações da aplicação."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/database.py",
+   "linhas": 53,
+   "resumo": "Conexão com o banco de dados (SQLAlchemy 2.0)."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/deps.py",
+   "linhas": 89,
+   "resumo": "Dependências do FastAPI (injetadas nos parâmetros das rotas)."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/errors.py",
+   "linhas": 58,
+   "resumo": "Exceções de domínio."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/main.py",
+   "linhas": 87,
+   "resumo": "Ponto de entrada da API (FastAPI)."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/models.py",
+   "linhas": 320,
+   "resumo": "Entidades do domínio = tabelas do banco (SQLAlchemy 2.0)."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/protecao.py",
+   "linhas": 97,
+   "resumo": "Proteções transversais da API: limite de tentativas e cabeçalhos de segurança."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/routers/auth.py",
+   "linhas": 121,
+   "resumo": "Rotas de conta: cadastro, login e senhas — prefixo ``/api/v1/auth``."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/routers/certificados.py",
+   "linhas": 50,
+   "resumo": "Rotas de certificados e do painel do professor."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/routers/cursos.py",
+   "linhas": 161,
+   "resumo": "Rotas de catálogo, gestão de cursos/módulos/aulas e matrículas."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/routers/estudo.py",
+   "linhas": 33,
+   "resumo": "Rotas do cronômetro Pomodoro por aula (RN-07)."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/routers/forum.py",
+   "linhas": 93,
+   "resumo": "Rotas do fórum de dúvidas (por curso, opcionalmente ligado a uma aula)."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/routers/materiais.py",
+   "linhas": 52,
+   "resumo": "Rotas de materiais em PDF."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/routers/questionarios.py",
+   "linhas": 54,
+   "resumo": "Rotas de quizzes e simulados."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/schemas.py",
+   "linhas": 351,
+   "resumo": "DTOs da API (Pydantic v2): o formato exato do JSON que entra e sai."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/security.py",
+   "linhas": 71,
+   "resumo": "Criptografia: hash de senha e tokens JWT."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/seed.py",
+   "linhas": 143,
+   "resumo": "Dados de exemplo para demonstração. Rodado na inicialização se TRILHA_CRIAR_DADOS_EXEMPLO=true"
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/services/acesso.py",
+   "linhas": 96,
+   "resumo": "Busca de registros e regras de autorização (quem pode ver ou editar o quê)."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/services/aprendizagem.py",
+   "linhas": 100,
+   "resumo": "Matrícula, conclusão de aulas e progresso do aluno (RN-01 e RN-07)."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/services/avaliacao.py",
+   "linhas": 195,
+   "resumo": "Quizzes e simulados: criação, tentativas, envio e correção (RN-02, RN-03, RN-04)."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/services/certificados.py",
+   "linhas": 73,
+   "resumo": "Emissão e verificação pública de certificados (RN-05)."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/services/contas.py",
+   "linhas": 60,
+   "resumo": "Cadastro e login de usuários."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/services/email.py",
+   "linhas": 55,
+   "resumo": "Envio de e-mail."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/services/estudo.py",
+   "linhas": 161,
+   "resumo": "Cronômetro Pomodoro por aula e controle do tempo mínimo de estudo (RN-07)."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/services/materiais.py",
+   "linhas": 87,
+   "resumo": "Upload e download de materiais em PDF (RN-06)."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/services/painel.py",
+   "linhas": 85,
+   "resumo": "Indicadores do painel do professor."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/services/privacidade.py",
+   "linhas": 127,
+   "resumo": "Privacidade e direitos do titular (LGPD, Lei nº 13.709/2018)."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/services/regras.py",
+   "linhas": 251,
+   "resumo": "Regras de negócio PURAS (RN-01 a RN-08) — sem banco, sem HTTP, sem relógio implícito."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/app/services/senhas.py",
+   "linhas": 144,
+   "resumo": "Troca de senha e redefinição por e-mail (RN-08)."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/tests/conftest.py",
+   "linhas": 51,
+   "resumo": ""
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/tests/test_api.py",
+   "linhas": 348,
+   "resumo": "Testes de integração: jornadas completas pela API HTTP."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/tests/test_regras.py",
+   "linhas": 110,
+   "resumo": "Testes unitários das regras puras — mesmos casos de Trilha.Tests/RegrasTests.cs."
+  },
+  {
+   "camada": "Python",
+   "arquivo": "python/tests/test_seguranca_lgpd.py",
+   "linhas": 214,
+   "resumo": "Testes de segurança e de privacidade (LGPD) da API."
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Controllers/AuthController.cs",
+   "linhas": 119,
+   "resumo": "Cadastro, login e senhas   (prefixo /api/v1/auth)"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Controllers/CertificadosController.cs",
+   "linhas": 63,
+   "resumo": "Certificados e painel do professor   (prefixo /api/v1)"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Controllers/CursosController.cs",
+   "linhas": 174,
+   "resumo": "Catálogo, gestão de cursos/módulos/aulas e matrículas   (prefixo /api/v1)"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Controllers/EstudoController.cs",
+   "linhas": 46,
+   "resumo": "Cronômetro Pomodoro por aula (RN-07)   (prefixo /api/v1, exige login)"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Controllers/ForumController.cs",
+   "linhas": 113,
+   "resumo": "Fórum de dúvidas por curso   (prefixo /api/v1, exige login)"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Controllers/MateriaisController.cs",
+   "linhas": 63,
+   "resumo": "Materiais em PDF   (prefixo /api/v1, exige login)"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Controllers/QuestionariosController.cs",
+   "linhas": 60,
+   "resumo": "Quizzes e simulados   (prefixo /api/v1, exige login)"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Dtos.cs",
+   "linhas": 249,
+   "resumo": "Contrato JSON da API (entrada e saída)"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Infra/Autenticacao.cs",
+   "linhas": 72,
+   "resumo": "Emissão de token JWT e usuário da requisição atual"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Infra/Protecao.cs",
+   "linhas": 115,
+   "resumo": "Limite de tentativas, cabeçalhos de segurança e trava de configuração de produção"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Infra/TratadorErrosDominio.cs",
+   "linhas": 23,
+   "resumo": "Converte exceções de domínio em resposta HTTP"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Infra/TrilhaOptions.cs",
+   "linhas": 81,
+   "resumo": "Configurações da API"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Program.cs",
+   "linhas": 143,
+   "resumo": "Ponto de entrada da API em C# (ASP.NET Core 10)"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Services/AcessoService.cs",
+   "linhas": 71,
+   "resumo": "Busca de cursos e regras de autorização (quem pode ver ou editar o quê)"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Services/AprendizagemService.cs",
+   "linhas": 95,
+   "resumo": "Matrícula, conclusão de aulas e progresso (RN-01 e RN-07)"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Services/AvaliacaoService.cs",
+   "linhas": 149,
+   "resumo": "Quizzes e simulados (RN-02, RN-03, RN-04)"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Services/CertificadoService.cs",
+   "linhas": 70,
+   "resumo": "Emissão e verificação de certificados (RN-05)"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Services/ContaService.cs",
+   "linhas": 55,
+   "resumo": "Cadastro e login"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Services/EstudoService.cs",
+   "linhas": 111,
+   "resumo": "Cronômetro Pomodoro por aula e tempo mínimo de estudo (RN-07)"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Services/MaterialService.cs",
+   "linhas": 72,
+   "resumo": "Upload e download de PDFs (RN-06)"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Services/PainelService.cs",
+   "linhas": 56,
+   "resumo": "Indicadores do painel do professor"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Services/PrivacidadeService.cs",
+   "linhas": 119,
+   "resumo": "Privacidade e direitos do titular (LGPD, Lei nº 13.709/2018)"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Api/Services/SenhaService.cs",
+   "linhas": 168,
+   "resumo": "E-mail, troca de senha e redefinição (RN-08)"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Domain/Entidades.cs",
+   "linhas": 235,
+   "resumo": "Entidades do domínio (= tabelas do banco)"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Domain/Enums.cs",
+   "linhas": 23,
+   "resumo": "Listas fixas de valores do domínio"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Domain/Excecoes.cs",
+   "linhas": 42,
+   "resumo": "Exceções de domínio"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Domain/Regras.cs",
+   "linhas": 204,
+   "resumo": "Regras de negócio PURAS (RN-01 a RN-08)"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Infrastructure/DadosExemplo.cs",
+   "linhas": 123,
+   "resumo": "Dados de demonstração"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Infrastructure/HashSenha.cs",
+   "linhas": 52,
+   "resumo": "Hash de senha (PBKDF2-SHA256)"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/src/Trilha.Infrastructure/TrilhaDbContext.cs",
+   "linhas": 176,
+   "resumo": "Mapeamento das entidades para o banco (EF Core)"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/tests/Trilha.Tests/RegrasTests.cs",
+   "linhas": 159,
+   "resumo": "Testes unitários das regras puras (xUnit)"
+  },
+  {
+   "camada": "C#",
+   "arquivo": "dotnet/tests/Trilha.Tests/SegurancaLgpdTests.cs",
+   "linhas": 288,
+   "resumo": "Testes de segurança e de privacidade (LGPD) da API, de ponta a ponta"
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/App.xaml.cs",
+   "linhas": 27,
+   "resumo": "Aplicação: cria a janela com o AppShell e volta para a tela de entrada quando a sessão acaba"
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/AppShell.xaml.cs",
+   "linhas": 38,
+   "resumo": "Navegação"
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Converters.cs",
+   "linhas": 32,
+   "resumo": "Conversores usados nos bindings do XAML (bool invertido, \"tem valor\", cor por situação)."
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/MauiProgram.cs",
+   "linhas": 51,
+   "resumo": "Ponto de entrada do app (Android e iOS)"
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Models/Dtos.cs",
+   "linhas": 122,
+   "resumo": "Contrato da API do lado do app (records)"
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Platforms/Android/MainActivity.cs",
+   "linhas": 11,
+   "resumo": ""
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Platforms/Android/MainApplication.cs",
+   "linhas": 10,
+   "resumo": ""
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Platforms/iOS/AppDelegate.cs",
+   "linhas": 9,
+   "resumo": ""
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Platforms/iOS/Program.cs",
+   "linhas": 8,
+   "resumo": ""
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Services/ApiClient.cs",
+   "linhas": 165,
+   "resumo": "Todas as chamadas HTTP do app"
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Services/Sessao.cs",
+   "linhas": 76,
+   "resumo": "Usuário logado e endereço da API"
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/ViewModels/AulaViewModel.cs",
+   "linhas": 261,
+   "resumo": "Tela da aula com o cronômetro Pomodoro (RN-07)"
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/ViewModels/AvaliacoesViewModel.cs",
+   "linhas": 65,
+   "resumo": "Lista de quizzes e simulados do curso com as tentativas já feitas."
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/ViewModels/BaseViewModel.cs",
+   "linhas": 67,
+   "resumo": "Base de todos os ViewModels (MVVM com CommunityToolkit.Mvvm)"
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/ViewModels/CatalogoViewModel.cs",
+   "linhas": 33,
+   "resumo": "Aba \"Catálogo\": cursos publicados com busca por texto."
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/ViewModels/CertificadoViewModel.cs",
+   "linhas": 49,
+   "resumo": "Emite o certificado ou mostra as pendências devolvidas pela API (RN-05)."
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/ViewModels/ContaAcessoViewModels.cs",
+   "linhas": 141,
+   "resumo": "Cadastro, \"Esqueci minha senha\" (pedir código e criar nova senha) e troca de senha logado."
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/ViewModels/CursoViewModel.cs",
+   "linhas": 91,
+   "resumo": "Tela do curso: módulos e aulas (✓ nas concluídas), matrícula e atalhos para PDFs, avaliações, fórum e certificado."
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/ViewModels/ForumViewModels.cs",
+   "linhas": 104,
+   "resumo": "Fórum: lista de tópicos do curso (ForumViewModel) e um tópico com respostas (TopicoViewModel)."
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/ViewModels/InicioViewModel.cs",
+   "linhas": 43,
+   "resumo": "Aba \"Meus estudos\": cursos matriculados com progresso e minutos de foco."
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/ViewModels/LoginViewModel.cs",
+   "linhas": 54,
+   "resumo": "Tela de entrada: e-mail, senha, endereço do servidor e links para cadastro/esqueci a senha."
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/ViewModels/MateriaisViewModel.cs",
+   "linhas": 41,
+   "resumo": "PDFs do curso: baixa para o cache do app e abre no leitor de PDF do aparelho."
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/ViewModels/ProfessorEContaViewModels.cs",
+   "linhas": 75,
+   "resumo": "Aba \"Turma\" (painel do professor) e aba \"Conta\" (dados, troca de senha, sair)."
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/ViewModels/ProvaViewModel.cs",
+   "linhas": 148,
+   "resumo": "Resolução de quiz/simulado: questões, cronômetro do simulado (expira_em) e correção."
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Views/AulaPage.xaml.cs",
+   "linhas": 15,
+   "resumo": ""
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Views/AvaliacoesPage.xaml.cs",
+   "linhas": 23,
+   "resumo": "Toque num item da lista: executa o comando e limpa a seleção (para poder tocar de novo)."
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Views/CadastroPage.xaml.cs",
+   "linhas": 14,
+   "resumo": ""
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Views/CatalogoPage.xaml.cs",
+   "linhas": 23,
+   "resumo": "Toque num item da lista: executa o comando e limpa a seleção (para poder tocar de novo)."
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Views/CertificadoPage.xaml.cs",
+   "linhas": 15,
+   "resumo": ""
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Views/ContaPage.xaml.cs",
+   "linhas": 15,
+   "resumo": ""
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Views/CursoPage.xaml.cs",
+   "linhas": 23,
+   "resumo": "Toque num item da lista: executa o comando e limpa a seleção (para poder tocar de novo)."
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Views/EsqueciSenhaPage.xaml.cs",
+   "linhas": 14,
+   "resumo": ""
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Views/ForumPage.xaml.cs",
+   "linhas": 23,
+   "resumo": "Toque num item da lista: executa o comando e limpa a seleção (para poder tocar de novo)."
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Views/InicioPage.xaml.cs",
+   "linhas": 23,
+   "resumo": "Toque num item da lista: executa o comando e limpa a seleção (para poder tocar de novo)."
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Views/LoginPage.xaml.cs",
+   "linhas": 15,
+   "resumo": ""
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Views/MateriaisPage.xaml.cs",
+   "linhas": 23,
+   "resumo": "Toque num item da lista: executa o comando e limpa a seleção (para poder tocar de novo)."
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Views/PaginaBase.cs",
+   "linhas": 34,
+   "resumo": "Página-base de todas as telas do app"
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Views/PainelPage.xaml.cs",
+   "linhas": 15,
+   "resumo": ""
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Views/ProvaPage.xaml.cs",
+   "linhas": 15,
+   "resumo": ""
+  },
+  {
+   "camada": "MAUI",
+   "arquivo": "mobile/Trilha.Mobile/Views/TopicoPage.xaml.cs",
+   "linhas": 21,
+   "resumo": ""
+  }
+ ],
+ "telas": [
+  {
+   "tela": "AulaPage",
+   "titulo": "Aula",
+   "viewmodel": "AulaViewModel"
+  },
+  {
+   "tela": "AvaliacoesPage",
+   "titulo": "Avaliações",
+   "viewmodel": "AvaliacoesViewModel"
+  },
+  {
+   "tela": "CadastroPage",
+   "titulo": "Criar conta",
+   "viewmodel": "CadastroViewModel"
+  },
+  {
+   "tela": "CatalogoPage",
+   "titulo": "Catálogo",
+   "viewmodel": "CatalogoViewModel"
+  },
+  {
+   "tela": "CertificadoPage",
+   "titulo": "Certificado",
+   "viewmodel": "CertificadoViewModel"
+  },
+  {
+   "tela": "ContaPage",
+   "titulo": "Conta",
+   "viewmodel": "ContaViewModel"
+  },
+  {
+   "tela": "CursoPage",
+   "titulo": "{Binding Curso.Titulo}",
+   "viewmodel": "CursoViewModel"
+  },
+  {
+   "tela": "EsqueciSenhaPage",
+   "titulo": "Esqueci minha senha",
+   "viewmodel": "EsqueciSenhaViewModel"
+  },
+  {
+   "tela": "ForumPage",
+   "titulo": "Fórum",
+   "viewmodel": "ForumViewModel"
+  },
+  {
+   "tela": "InicioPage",
+   "titulo": "Meus estudos",
+   "viewmodel": "InicioViewModel"
+  },
+  {
+   "tela": "LoginPage",
+   "titulo": "Entrar",
+   "viewmodel": "LoginViewModel"
+  },
+  {
+   "tela": "MateriaisPage",
+   "titulo": "Materiais",
+   "viewmodel": "MateriaisViewModel"
+  },
+  {
+   "tela": "PainelPage",
+   "titulo": "Painel da turma",
+   "viewmodel": "PainelViewModel"
+  },
+  {
+   "tela": "ProvaPage",
+   "titulo": "{Binding Titulo}",
+   "viewmodel": "ProvaViewModel"
+  },
+  {
+   "tela": "TopicoPage",
+   "titulo": "Dúvida",
+   "viewmodel": "TopicoViewModel"
+  }
+ ],
+ "aulas": {
+  "gerais": 90,
+  "ti": 103,
+  "analista": 57
+ }
+}

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<v:PaginaBase xmlns:v="clr-namespace:Trilha.Mobile.Views"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Trilha.Mobile.ViewModels"
+             xmlns:m="clr-namespace:Trilha.Mobile.Models"
+             x:Class="Trilha.Mobile.Views.MateriaisPage"
+             x:DataType="vm:MateriaisViewModel"
+             Title="Materiais">
+    <Grid RowDefinitions="Auto,*">
+        <VerticalStackLayout Padding="20,16,20,8" Spacing="6">
+            <Label Text="Materiais em PDF" Style="{StaticResource Titulo}" />
+            <Label Text="{Binding CursoTitulo}" Style="{StaticResource Suave}" />
+            <Label Text="Toque para baixar e abrir no leitor de PDF do aparelho." Style="{StaticResource Suave}" />
+            <Label Text="{Binding Erro}" Style="{StaticResource Erro}" IsVisible="{Binding TemErro}" />
+            <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" />
+        </VerticalStackLayout>
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Materiais}" SelectionMode="Single" SelectionChanged="AoSelecionar">
+            <CollectionView.EmptyView>
+                <Label Padding="24" Text="O professor ainda não publicou materiais neste curso." Style="{StaticResource Suave}" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="m:MaterialDto">
+                    <Grid ColumnDefinitions="44,*" ColumnSpacing="14" Padding="20,12">
+                        <Border WidthRequest="40" HeightRequest="50" StrokeShape="RoundRectangle 6" StrokeThickness="0"
+                                BackgroundColor="{StaticResource Perigo}" VerticalOptions="Center">
+                            <Label Text="PDF" TextColor="White" FontAttributes="Bold" FontSize="11"
+                                   HorizontalOptions="Center" VerticalOptions="End" Margin="0,0,0,6" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label Text="{Binding Titulo}" FontAttributes="Bold" />
+                            <Label Text="{Binding Detalhe}" Style="{StaticResource Suave}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</v:PaginaBase>

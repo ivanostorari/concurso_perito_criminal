@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<v:PaginaBase xmlns:v="clr-namespace:Trilha.Mobile.Views"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Trilha.Mobile.ViewModels"
+             x:Class="Trilha.Mobile.Views.CadastroPage"
+             x:DataType="vm:CadastroViewModel"
+             Title="Criar conta">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,20,24,32" Spacing="14" MaximumWidthRequest="480">
+            <Label Text="Criar conta" Style="{StaticResource Titulo}" />
+            <Label Text="Seu progresso, os minutos de foco e os certificados ficam salvos na sua conta." Style="{StaticResource Suave}" />
+            <Border Style="{StaticResource Cartao}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Nome completo" Style="{StaticResource Rotulo}" />
+                    <Entry Text="{Binding Nome}" Placeholder="Como deve aparecer no certificado" />
+                    <Label Text="E-mail" Style="{StaticResource Rotulo}" />
+                    <Entry Text="{Binding Email}" Keyboard="Email" Placeholder="voce@exemplo.com" />
+                    <Label Text="Senha" Style="{StaticResource Rotulo}" />
+                    <Entry Text="{Binding Senha}" IsPassword="True" Placeholder="Mínimo 8 caracteres, com letras e números" />
+                    <Label Text="{Binding AvisoSenha}" Style="{StaticResource Suave}" TextColor="{StaticResource Perigo}"
+                           IsVisible="{Binding AvisoSenha, Converter={StaticResource TemValor}}" />
+                    <Label Text="Confirme a senha" Style="{StaticResource Rotulo}" />
+                    <Entry Text="{Binding Confirmacao}" IsPassword="True" />
+                    <HorizontalStackLayout Spacing="8">
+                        <CheckBox IsChecked="{Binding SouProfessor}" Color="{StaticResource Floresta}" />
+                        <Label Text="Sou professor(a)" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <Label Text="{Binding Erro}" Style="{StaticResource Erro}" IsVisible="{Binding TemErro}" />
+                    <Button Text="Criar conta" Command="{Binding CriarCommand}" />
+                    <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</v:PaginaBase>

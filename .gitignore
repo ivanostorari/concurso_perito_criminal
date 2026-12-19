@@ -1,0 +1,24 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+# Dados locais
+*.db
+*.db-journal
+storage/
+# Apostilas (material de terceiros, não versionar). PDFs gerados pela plataforma (docs/, prototipo/pdf/, public/pdf/) entram no repositório.
+Apostila*.pdf
+apostila*.pdf
+**/storage/
+# Vercel
+.vercel
+
+# Node
+node_modules/

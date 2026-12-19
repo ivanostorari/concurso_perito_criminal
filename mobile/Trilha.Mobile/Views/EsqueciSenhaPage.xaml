@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<v:PaginaBase xmlns:v="clr-namespace:Trilha.Mobile.Views"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Trilha.Mobile.ViewModels"
+             x:Class="Trilha.Mobile.Views.EsqueciSenhaPage"
+             x:DataType="vm:EsqueciSenhaViewModel"
+             Title="Esqueci minha senha">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,20,24,32" Spacing="14" MaximumWidthRequest="480">
+            <Label Text="Criar nova senha" Style="{StaticResource Titulo}" />
+
+            <!-- Etapa 1: pedir o código -->
+            <Border Style="{StaticResource Cartao}" IsVisible="{Binding PedindoCodigo}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Informe o e-mail da sua conta. Enviaremos um código válido por 30 minutos." />
+                    <Entry Text="{Binding Email}" Keyboard="Email" Placeholder="voce@exemplo.com" />
+                    <Label Text="{Binding Erro}" Style="{StaticResource Erro}" IsVisible="{Binding TemErro}" />
+                    <Button Text="Enviar código" Command="{Binding EnviarCodigoCommand}" />
+                    <Button Text="Já tenho um código" Style="{StaticResource BotaoSecundario}" Command="{Binding JaTenhoCodigoCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Etapa 2: código + nova senha -->
+            <Border Style="{StaticResource Cartao}" IsVisible="{Binding CodigoEnviado}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{Binding Mensagem}" Style="{StaticResource Suave}" IsVisible="{Binding Mensagem, Converter={StaticResource TemValor}}" />
+                    <Label Text="Código recebido por e-mail" Style="{StaticResource Rotulo}" />
+                    <Entry Text="{Binding Codigo}" Placeholder="Cole o código aqui" />
+                    <Label Text="Nova senha" Style="{StaticResource Rotulo}" />
+                    <Entry Text="{Binding NovaSenha}" IsPassword="True" Placeholder="Mínimo 8 caracteres, com letras e números" />
+                    <Label Text="Confirme a nova senha" Style="{StaticResource Rotulo}" />
+                    <Entry Text="{Binding Confirmacao}" IsPassword="True" />
+                    <Label Text="{Binding Erro}" Style="{StaticResource Erro}" IsVisible="{Binding TemErro}" />
+                    <Button Text="Salvar nova senha" Command="{Binding RedefinirCommand}" />
+                </VerticalStackLayout>
+            </Border>
+            <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</v:PaginaBase>

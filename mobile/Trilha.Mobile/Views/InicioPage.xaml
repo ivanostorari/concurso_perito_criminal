@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<v:PaginaBase xmlns:v="clr-namespace:Trilha.Mobile.Views"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Trilha.Mobile.ViewModels"
+             xmlns:m="clr-namespace:Trilha.Mobile.Models"
+             x:Class="Trilha.Mobile.Views.InicioPage"
+             x:DataType="vm:InicioViewModel"
+             Title="Meus estudos">
+    <Grid RowDefinitions="Auto,Auto,*">
+        <VerticalStackLayout Padding="20,16,20,4" Spacing="4">
+            <Label Text="{Binding Saudacao}" Style="{StaticResource Titulo}" />
+            <Label Text="Continue de onde parou. Cada aula pede 20 min de foco." Style="{StaticResource Suave}" />
+        </VerticalStackLayout>
+
+        <Label Grid.Row="1" Margin="20,8" Text="{Binding Erro}" Style="{StaticResource Erro}" IsVisible="{Binding TemErro}" />
+
+        <RefreshView Grid.Row="2" IsRefreshing="{Binding Atualizando}" Command="{Binding CarregarCommand}">
+            <CollectionView ItemsSource="{Binding Matriculas}" SelectionMode="Single" SelectionChanged="AoSelecionar">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="24" Spacing="12" IsVisible="{Binding Vazio}">
+                        <Label Text="Você ainda não está em nenhum curso." Style="{StaticResource Subtitulo}" />
+                        <Button Text="Ver catálogo" Command="{Binding VerCatalogoCommand}" HorizontalOptions="Start" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="m:MatriculaDto">
+                        <Border Style="{StaticResource Cartao}" Margin="16,6">
+                            <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="6">
+                                <Label Text="{Binding Curso.Categoria}" Style="{StaticResource Rotulo}" />
+                                <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Curso.Titulo}" Style="{StaticResource Subtitulo}" />
+                                <ProgressBar Grid.Row="2" Progress="{Binding ProgressoFracao}" VerticalOptions="Center" />
+                                <Label Grid.Row="2" Grid.Column="1" Text="{Binding Progresso, StringFormat='{0}%'}"
+                                       FontAttributes="Bold" Margin="10,0,0,0" />
+                                <Label Grid.Row="3" Grid.ColumnSpan="2" Text="{Binding Resumo}" Style="{StaticResource Suave}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</v:PaginaBase>

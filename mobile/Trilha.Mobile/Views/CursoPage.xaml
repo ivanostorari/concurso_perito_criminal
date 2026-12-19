@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<v:PaginaBase xmlns:v="clr-namespace:Trilha.Mobile.Views"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Trilha.Mobile.ViewModels"
+             x:Class="Trilha.Mobile.Views.CursoPage"
+             x:DataType="vm:CursoViewModel"
+             Title="{Binding Curso.Titulo}">
+    <CollectionView ItemsSource="{Binding Modulos}" IsGrouped="True" SelectionMode="Single" SelectionChanged="AoSelecionar">
+        <CollectionView.Header>
+            <VerticalStackLayout Padding="20,16" Spacing="10">
+                <Label Text="{Binding Curso.Categoria}" Style="{StaticResource Rotulo}" />
+                <Label Text="{Binding Curso.Titulo}" Style="{StaticResource Titulo}" />
+                <Label Text="{Binding Curso.Descricao}" Style="{StaticResource Suave}" FontSize="15" />
+                <Label Text="{Binding Curso.CargaHoraria, StringFormat='{0} h · certificado ao concluir'}" FontSize="13" FontAttributes="Bold" />
+
+                <VerticalStackLayout IsVisible="{Binding Matriculado}" Spacing="6">
+                    <ProgressBar Progress="{Binding Matricula.ProgressoFracao}" />
+                    <Label Text="{Binding Matricula.Resumo}" Style="{StaticResource Suave}" />
+                </VerticalStackLayout>
+
+                <Button Text="Matricular-me" Style="{StaticResource BotaoMarca}" IsVisible="{Binding PodeMatricular}"
+                        Command="{Binding MatricularCommand}" />
+                <Label Text="{Binding Erro}" Style="{StaticResource Erro}" IsVisible="{Binding TemErro}" />
+
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10"
+                      IsVisible="{Binding PodeMatricular, Converter={StaticResource Inverter}}">
+                    <Button Text="Materiais" Style="{StaticResource BotaoSecundario}"
+                            Command="{Binding AbrirSecaoCommand}" CommandParameter="materiais" />
+                    <Button Grid.Column="1" Text="Avaliações" Style="{StaticResource BotaoSecundario}"
+                            Command="{Binding AbrirSecaoCommand}" CommandParameter="avaliacoes" />
+                    <Button Grid.Row="1" Text="Fórum" Style="{StaticResource BotaoSecundario}"
+                            Command="{Binding AbrirSecaoCommand}" CommandParameter="forum" />
+                    <Button Grid.Row="1" Grid.Column="1" Text="Certificado" Style="{StaticResource BotaoSecundario}"
+                            Command="{Binding AbrirSecaoCommand}" CommandParameter="certificado" />
+                </Grid>
+                <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" />
+            </VerticalStackLayout>
+        </CollectionView.Header>
+
+        <CollectionView.GroupHeaderTemplate>
+            <DataTemplate x:DataType="vm:ModuloGrupo">
+                <Label Text="{Binding Titulo}" Style="{StaticResource Rotulo}" Padding="20,18,20,6" />
+            </DataTemplate>
+        </CollectionView.GroupHeaderTemplate>
+
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="vm:AulaItem">
+                <Grid ColumnDefinitions="32,*" Padding="20,10" ColumnSpacing="8">
+                    <Label Text="{Binding Marca}" FontSize="20" VerticalOptions="Center"
+                           TextColor="{Binding Concluida, Converter={StaticResource SituacaoCor}}" />
+                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                        <Label Text="{Binding Titulo}" FontAttributes="Bold" />
+                        <Label Text="{Binding Detalhe}" Style="{StaticResource Suave}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</v:PaginaBase>

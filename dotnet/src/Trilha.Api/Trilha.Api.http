@@ -1,0 +1,67 @@
+### Arquivo para o REST Client do VS Code / Rider / Visual Studio
+@base = http://localhost:5080/api/v1
+
+### 1) Login como aluna (copie o access_token para @token)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "ana@trilha.dev", "senha": "Trilha@2026" }
+
+###
+@token = COLE_O_TOKEN_AQUI
+
+### 2) Catálogo público
+GET {{base}}/cursos?busca=pandas
+
+### 3) Detalhe do curso (módulos e aulas)
+GET {{base}}/cursos/1
+
+### 4) Minhas matrículas com progresso
+GET {{base}}/me/matriculas
+Authorization: Bearer {{token}}
+
+### 5a) Iniciar um ciclo Pomodoro (25 min de foco) na aula 1
+POST {{base}}/aulas/1/pomodoro
+Authorization: Bearer {{token}}
+
+### 5b) Ver minutos estudados e quanto falta para os 20 min
+GET {{base}}/aulas/1/estudo
+Authorization: Bearer {{token}}
+
+### 5c) Finalizar o ciclo (use o sessao_aberta.id)
+POST {{base}}/pomodoro/1/finalizar
+Authorization: Bearer {{token}}
+
+### 5d) Concluir a aula (422 se ainda não houver 20 min de foco)
+POST {{base}}/aulas/1/concluir
+Authorization: Bearer {{token}}
+
+### 6) Materiais em PDF do curso
+GET {{base}}/cursos/1/materiais
+Authorization: Bearer {{token}}
+
+### 7) Iniciar o simulado (id 2 nos dados de exemplo)
+POST {{base}}/questionarios/2/tentativas
+Authorization: Bearer {{token}}
+
+### 8) Enviar respostas  (questao_id: indice)
+POST {{base}}/tentativas/1/enviar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "respostas": { "3": 1, "4": 1, "5": 0 } }
+
+### 9) Emitir certificado
+POST {{base}}/cursos/1/certificado
+Authorization: Bearer {{token}}
+
+### 10) Verificar certificado (público)
+GET {{base}}/certificados/TRL-XXXX-XXXX
+
+### 11) Fórum
+GET {{base}}/cursos/1/topicos
+Authorization: Bearer {{token}}
+
+### 12) Painel do professor (faça login com prof@trilha.dev antes)
+GET {{base}}/professor/cursos/1/painel
+Authorization: Bearer {{token}}

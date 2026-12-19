@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<v:PaginaBase xmlns:v="clr-namespace:Trilha.Mobile.Views"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Trilha.Mobile.ViewModels"
+             xmlns:m="clr-namespace:Trilha.Mobile.Models"
+             x:Class="Trilha.Mobile.Views.TopicoPage"
+             x:DataType="vm:TopicoViewModel"
+             Title="Dúvida">
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView>
+            <VerticalStackLayout Padding="20,16" Spacing="12">
+                <Label Text="{Binding Topico.Titulo}" Style="{StaticResource Titulo}" />
+                <Label Text="{Binding Topico.Autor.Nome}" Style="{StaticResource Suave}" />
+                <Label Text="{Binding Topico.Conteudo}" />
+
+                <Label Text="Respostas" Style="{StaticResource Rotulo}" Margin="0,8,0,0" />
+                <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding Respostas}">
+                    <BindableLayout.EmptyView>
+                        <Label Text="Ninguém respondeu ainda." Style="{StaticResource Suave}" />
+                    </BindableLayout.EmptyView>
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="m:RespostaDto">
+                            <Border Style="{StaticResource Cartao}">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="{Binding Autor.Nome}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Conteudo}" />
+                                    <Label Text="✓ Solução" FontAttributes="Bold" TextColor="{StaticResource Sucesso}"
+                                           IsVisible="{Binding EhSolucao}" />
+                                    <Button Text="Marcar como solução" Style="{StaticResource BotaoSecundario}"
+                                            HorizontalOptions="Start" Clicked="AoMarcarSolucao"
+                                            IsVisible="{Binding EhSolucao, Converter={StaticResource Inverter}}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+                <Label Text="{Binding Erro}" Style="{StaticResource Erro}" IsVisible="{Binding TemErro}" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="8" Padding="16,8,16,16"
+              BackgroundColor="{AppThemeBinding Light={StaticResource SuperficieClara}, Dark={StaticResource SuperficieEscura}}">
+            <Editor Text="{Binding NovaResposta}" Placeholder="Escreva uma resposta…" AutoSize="TextChanges" MaximumHeightRequest="140" />
+            <Button Grid.Column="1" Text="Enviar" Command="{Binding ResponderCommand}" VerticalOptions="End" />
+        </Grid>
+    </Grid>
+</v:PaginaBase>

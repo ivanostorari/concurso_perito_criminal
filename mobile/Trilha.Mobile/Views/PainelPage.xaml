@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<v:PaginaBase xmlns:v="clr-namespace:Trilha.Mobile.Views"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Trilha.Mobile.ViewModels"
+             xmlns:m="clr-namespace:Trilha.Mobile.Models"
+             x:Class="Trilha.Mobile.Views.PainelPage"
+             x:DataType="vm:PainelViewModel"
+             Title="Painel da turma">
+    <ScrollView>
+            <VerticalStackLayout Padding="20,16" Spacing="16">
+                <Label Text="Painel da turma" Style="{StaticResource Titulo}" />
+                <Picker Title="Curso" ItemsSource="{Binding Cursos}" SelectedItem="{Binding CursoSelecionado}" />
+                <Label Text="{Binding Erro}" Style="{StaticResource Erro}" IsVisible="{Binding TemErro}" />
+                <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" />
+
+                <!-- Indicadores -->
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                    <Border Style="{StaticResource Cartao}">
+                        <VerticalStackLayout><Label Text="Matriculados" Style="{StaticResource Rotulo}" />
+                            <Label Text="{Binding Painel.Matriculados}" FontSize="28" FontAttributes="Bold" /></VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource Cartao}">
+                        <VerticalStackLayout><Label Text="Concluíram" Style="{StaticResource Rotulo}" />
+                            <Label Text="{Binding Painel.Concluintes}" FontSize="28" FontAttributes="Bold" /></VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Style="{StaticResource Cartao}">
+                        <VerticalStackLayout><Label Text="Progresso médio" Style="{StaticResource Rotulo}" />
+                            <Label Text="{Binding Painel.ProgressoMedio, StringFormat='{0:0.#}%'}" FontSize="28" FontAttributes="Bold" /></VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Cartao}">
+                        <VerticalStackLayout><Label Text="Foco médio" Style="{StaticResource Rotulo}" />
+                            <Label Text="{Binding FocoMedioTexto, StringFormat='{0} min'}" FontSize="28" FontAttributes="Bold" /></VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="2" Style="{StaticResource Cartao}">
+                        <VerticalStackLayout><Label Text="Certificados" Style="{StaticResource Rotulo}" />
+                            <Label Text="{Binding Painel.CertificadosEmitidos}" FontSize="28" FontAttributes="Bold" /></VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource Cartao}">
+                        <VerticalStackLayout><Label Text="Dúvidas sem resposta" Style="{StaticResource Rotulo}" />
+                            <Label Text="{Binding Painel.TopicosSemResposta}" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource Perigo}" /></VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- Avaliações -->
+                <Label Text="Avaliações" Style="{StaticResource Subtitulo}" />
+                <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Avaliacoes}">
+                    <BindableLayout.EmptyView>
+                        <Label Text="Sem avaliações cadastradas." Style="{StaticResource Suave}" />
+                    </BindableLayout.EmptyView>
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="m:DesempenhoDto">
+                            <Border Style="{StaticResource Cartao}" Padding="14">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding Titulo}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Detalhe}" Style="{StaticResource Suave}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <!-- Alunos -->
+                <Label Text="Alunos (mais atrasados primeiro)" Style="{StaticResource Subtitulo}" />
+                <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Alunos}">
+                    <BindableLayout.EmptyView>
+                        <Label Text="Nenhum aluno matriculado ainda." Style="{StaticResource Suave}" />
+                    </BindableLayout.EmptyView>
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="m:AlunoPainelDto">
+                            <Border Style="{StaticResource Cartao}" Padding="14">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="{Binding Nome}" FontAttributes="Bold" />
+                                    <ProgressBar Progress="{Binding ProgressoFracao}" />
+                                    <Label Text="{Binding Detalhe}" Style="{StaticResource Suave}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+    </ScrollView>
+</v:PaginaBase>

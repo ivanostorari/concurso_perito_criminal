@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<v:PaginaBase xmlns:v="clr-namespace:Trilha.Mobile.Views"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Trilha.Mobile.ViewModels"
+             x:Class="Trilha.Mobile.Views.ContaPage"
+             x:DataType="vm:ContaViewModel"
+             Title="Conta">
+    <ScrollView>
+    <VerticalStackLayout Padding="20,16" Spacing="14">
+        <Label Text="Sua conta" Style="{StaticResource Titulo}" />
+        <Border Style="{StaticResource Cartao}">
+            <VerticalStackLayout Spacing="6">
+                <Label Text="{Binding Nome}" Style="{StaticResource Subtitulo}" />
+                <Label Text="{Binding Email}" Style="{StaticResource Suave}" />
+                <Label Text="{Binding Papel, StringFormat='Perfil: {0}'}" />
+            </VerticalStackLayout>
+        </Border>
+        <Border Style="{StaticResource Cartao}">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Alterar senha" Style="{StaticResource Subtitulo}" />
+                <Entry Text="{Binding TrocaDeSenha.SenhaAtual}" IsPassword="True" Placeholder="Senha atual" />
+                <Entry Text="{Binding TrocaDeSenha.NovaSenha}" IsPassword="True" Placeholder="Nova senha (8+, letras e números)" />
+                <Label Text="{Binding TrocaDeSenha.Resultado}" FontSize="14"
+                       TextColor="{Binding TrocaDeSenha.Sucesso, Converter={StaticResource SituacaoCor}}"
+                       IsVisible="{Binding TrocaDeSenha.Resultado, Converter={StaticResource TemValor}}" />
+                <Button Text="Salvar nova senha" Command="{Binding TrocaDeSenha.AlterarCommand}" />
+            </VerticalStackLayout>
+        </Border>
+        <Label Text="Servidor da API" Style="{StaticResource Rotulo}" />
+        <Label Text="{Binding UrlApi}" Style="{StaticResource Suave}" />
+        <Label Text="Para trocar o servidor, saia e altere em “Endereço do servidor” na tela de entrada." Style="{StaticResource Suave}" />
+        <Button Text="Sair" Style="{StaticResource BotaoSecundario}" Command="{Binding SairCommand}" />
+    </VerticalStackLayout>
+    </ScrollView>
+</v:PaginaBase>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<v:PaginaBase xmlns:v="clr-namespace:Trilha.Mobile.Views"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Trilha.Mobile.ViewModels"
+             xmlns:m="clr-namespace:Trilha.Mobile.Models"
+             x:Class="Trilha.Mobile.Views.ForumPage"
+             x:DataType="vm:ForumViewModel"
+             Title="Fórum">
+    <CollectionView ItemsSource="{Binding Topicos}" SelectionMode="Single" SelectionChanged="AoSelecionar">
+        <CollectionView.Header>
+            <VerticalStackLayout Padding="20,16,20,8" Spacing="10">
+                <Label Text="Dúvidas da turma" Style="{StaticResource Titulo}" />
+                <Label Text="{Binding CursoTitulo}" Style="{StaticResource Suave}" />
+                <Button Text="Nova dúvida" Command="{Binding AlternarFormularioCommand}" HorizontalOptions="Start" />
+                <Border Style="{StaticResource Cartao}" IsVisible="{Binding MostrarFormulario}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Título" Style="{StaticResource Rotulo}" />
+                        <Entry Text="{Binding NovoTitulo}" Placeholder="Ex.: quando usar groupby?" MaxLength="200" />
+                        <Label Text="Descreva sua dúvida" Style="{StaticResource Rotulo}" />
+                        <Editor Text="{Binding NovoConteudo}" AutoSize="TextChanges" MinimumHeightRequest="100" />
+                        <Button Text="Publicar dúvida" Style="{StaticResource BotaoMarca}" Command="{Binding PublicarCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Label Text="{Binding Erro}" Style="{StaticResource Erro}" IsVisible="{Binding TemErro}" />
+                <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" />
+            </VerticalStackLayout>
+        </CollectionView.Header>
+        <CollectionView.EmptyView>
+            <Label Padding="24" Text="Nenhuma dúvida ainda. Seja o primeiro a perguntar." Style="{StaticResource Suave}" />
+        </CollectionView.EmptyView>
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="m:TopicoResumoDto">
+                <Border Style="{StaticResource Cartao}" Margin="16,6">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding Titulo}" FontAttributes="Bold" FontSize="16" />
+                        <Label Text="{Binding Autor.Nome}" Style="{StaticResource Suave}" />
+                        <Label Text="{Binding Situacao}" FontSize="13" FontAttributes="Bold"
+                               TextColor="{Binding Resolvido, Converter={StaticResource SituacaoCor}}" />
+                    </VerticalStackLayout>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</v:PaginaBase>

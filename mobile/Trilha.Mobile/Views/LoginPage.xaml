@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<v:PaginaBase xmlns:v="clr-namespace:Trilha.Mobile.Views"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Trilha.Mobile.ViewModels"
+             x:Class="Trilha.Mobile.Views.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Shell.NavBarIsVisible="False"
+             Title="Entrar">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,56,24,32" Spacing="18" MaximumWidthRequest="480">
+
+            <HorizontalStackLayout Spacing="12">
+                <VerticalStackLayout Spacing="4" VerticalOptions="Center">
+                    <BoxView WidthRequest="12" HeightRequest="24" CornerRadius="2" Color="{StaticResource Marca}" />
+                    <BoxView WidthRequest="12" HeightRequest="11" CornerRadius="2" Color="{StaticResource Marca}" Opacity="0.55" />
+                </VerticalStackLayout>
+                <Label Text="Trilha" FontSize="36" FontAttributes="Bold" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            <Label Text="Estude no seu ritmo, com foco medido em cada aula." Style="{StaticResource Suave}" FontSize="15" />
+
+            <Border Style="{StaticResource Cartao}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="E-mail" Style="{StaticResource Rotulo}" />
+                    <Entry Text="{Binding Email}" Keyboard="Email" Placeholder="voce@escola.com" ReturnType="Next" />
+                    <Label Text="Senha" Style="{StaticResource Rotulo}" />
+                    <Entry Text="{Binding Senha}" IsPassword="True" Placeholder="Sua senha" ReturnType="Go"
+                           ReturnCommand="{Binding EntrarCommand}" />
+                    <Label Text="{Binding Erro}" Style="{StaticResource Erro}" IsVisible="{Binding TemErro}" />
+                    <Button Text="Entrar" Command="{Binding EntrarCommand}" />
+                    <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Esqueci minha senha" Style="{StaticResource BotaoSecundario}" Command="{Binding EsqueciSenhaCommand}" />
+            <Button Text="Criar conta" Style="{StaticResource BotaoSecundario}" Command="{Binding CriarContaCommand}" />
+
+            <Button Text="Endereço do servidor" Style="{StaticResource BotaoSecundario}" Command="{Binding AlternarServidorCommand}" />
+            <VerticalStackLayout IsVisible="{Binding MostrarServidor}" Spacing="6">
+                <Entry Text="{Binding UrlApi}" Keyboard="Url" Placeholder="http://10.0.2.2:8000/api/v1" />
+                <Label Style="{StaticResource Suave}"
+                       Text="Emulador Android: http://10.0.2.2:8000/api/v1 (API Python) ou porta 5080 (API C#). Simulador iOS: localhost. Celular de verdade: o IP do computador na mesma rede Wi-Fi." />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</v:PaginaBase>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:v="clr-namespace:Trilha.Mobile.Views"
+       x:Class="Trilha.Mobile.AppShell"
+       Shell.FlyoutBehavior="Disabled">
+
+    <!-- Entrada: fora das abas -->
+    <ShellContent Route="login" ContentTemplate="{DataTemplate v:LoginPage}" Shell.NavBarIsVisible="False" />
+
+    <!-- Área logada -->
+    <TabBar Route="main">
+        <Tab Title="Estudos" Route="estudos">
+            <ShellContent ContentTemplate="{DataTemplate v:InicioPage}" />
+        </Tab>
+        <Tab Title="Catálogo" Route="catalogo">
+            <ShellContent ContentTemplate="{DataTemplate v:CatalogoPage}" />
+        </Tab>
+        <Tab x:Name="AbaPainel" Title="Turma" Route="painel" IsVisible="False">
+            <ShellContent ContentTemplate="{DataTemplate v:PainelPage}" />
+        </Tab>
+        <Tab Title="Conta" Route="conta">
+            <ShellContent ContentTemplate="{DataTemplate v:ContaPage}" />
+        </Tab>
+    </TabBar>
+</Shell>

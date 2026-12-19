@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<v:PaginaBase xmlns:v="clr-namespace:Trilha.Mobile.Views"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Trilha.Mobile.ViewModels"
+             x:Class="Trilha.Mobile.Views.ProvaPage"
+             x:DataType="vm:ProvaViewModel"
+             Title="{Binding Titulo}">
+    <Grid RowDefinitions="Auto,*">
+        <!-- Cronômetro do simulado fica fixo no topo -->
+        <Grid ColumnDefinitions="*,Auto" Padding="20,12" IsVisible="{Binding TemTempo}"
+              BackgroundColor="{AppThemeBinding Light={StaticResource AfundadoClaro}, Dark={StaticResource AfundadoEscuro}}">
+            <Label Text="Tempo restante" Style="{StaticResource Rotulo}" VerticalOptions="Center" />
+            <Label Grid.Column="1" Text="{Binding TempoTexto}" FontSize="24" FontAttributes="Bold"
+                   FontFamily="{OnPlatform Android=monospace, iOS=Menlo}">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding TempoAcabando}" Value="True">
+                        <Setter Property="TextColor" Value="{StaticResource Perigo}" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16" Spacing="12">
+                <!-- Resultado -->
+                <Border Style="{StaticResource CartaoDestaque}" IsVisible="{Binding Finalizada}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Resultado" Style="{StaticResource Rotulo}" />
+                        <Label Text="{Binding NotaTexto, StringFormat='{0} / 100'}" FontSize="36" FontAttributes="Bold"
+                               TextColor="{Binding Aprovado, Converter={StaticResource SituacaoCor}}" />
+                        <Label Text="{Binding SituacaoTexto}" />
+                        <Label Text="{Binding AvisoGabarito}" Style="{StaticResource Suave}"
+                               IsVisible="{Binding AvisoGabarito, Converter={StaticResource TemValor}}" />
+                        <Button Text="Voltar às avaliações" Style="{StaticResource BotaoSecundario}" Command="{Binding VoltarCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="{Binding Erro}" Style="{StaticResource Erro}" IsVisible="{Binding TemErro}" />
+                <ActivityIndicator IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" />
+
+                <!-- Questões -->
+                <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Questoes}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:QuestaoVM">
+                            <Border Style="{StaticResource Cartao}">
+                                <VerticalStackLayout Spacing="8">
+                                    <Label Text="{Binding Enunciado}" FontAttributes="Bold" />
+                                    <VerticalStackLayout RadioButtonGroup.GroupName="{Binding Grupo}"
+                                                         RadioButtonGroup.SelectedValue="{Binding Escolhida, Mode=TwoWay}"
+                                                         IsEnabled="{Binding Corrigida, Converter={StaticResource Inverter}}"
+                                                         BindableLayout.ItemsSource="{Binding Opcoes}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:OpcaoVM">
+                                                <RadioButton Content="{Binding Texto}" Value="{Binding Indice}" />
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+                                    <Label Text="{Binding Feedback}" IsVisible="{Binding Corrigida}" FontSize="14"
+                                           TextColor="{Binding Acertou, Converter={StaticResource SituacaoCor}}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Button Text="Enviar respostas" Style="{StaticResource BotaoMarca}" IsVisible="{Binding EmProva}"
+                        Command="{Binding EnviarCommand}" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</v:PaginaBase>

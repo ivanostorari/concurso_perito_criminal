@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<v:PaginaBase xmlns:v="clr-namespace:Trilha.Mobile.Views"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Trilha.Mobile.ViewModels"
+             xmlns:m="clr-namespace:Trilha.Mobile.Models"
+             x:Class="Trilha.Mobile.Views.CatalogoPage"
+             x:DataType="vm:CatalogoViewModel"
+             Title="Catálogo">
+    <Grid RowDefinitions="Auto,Auto,*">
+        <SearchBar Margin="12,8" Placeholder="Buscar curso…" Text="{Binding Busca}" SearchCommand="{Binding BuscarCommand}" />
+        <Label Grid.Row="1" Margin="20,0" Text="{Binding Erro}" Style="{StaticResource Erro}" IsVisible="{Binding TemErro}" />
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Cursos}" SelectionMode="Single" SelectionChanged="AoSelecionar">
+            <CollectionView.EmptyView>
+                <Label Padding="24" Text="Nenhum curso encontrado para essa busca." Style="{StaticResource Suave}" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="m:CursoResumoDto">
+                    <Border Style="{StaticResource Cartao}" Margin="16,6">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{Binding Categoria}" Style="{StaticResource Rotulo}" />
+                            <Label Text="{Binding Titulo}" Style="{StaticResource Subtitulo}" />
+                            <Label Text="{Binding Descricao}" Style="{StaticResource Suave}" MaxLines="3" LineBreakMode="TailTruncation" />
+                            <Label Text="{Binding CargaHoraria, StringFormat='{0} h de carga horária'}" FontAttributes="Bold" FontSize="13" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <ActivityIndicator Grid.Row="2" IsRunning="{Binding Ocupado}" IsVisible="{Binding Ocupado}" VerticalOptions="Start" Margin="0,24" />
+    </Grid>
+</v:PaginaBase>
